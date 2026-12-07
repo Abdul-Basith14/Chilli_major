@@ -1,0 +1,39 @@
+{
+  "model": "SNV + SVM (Linear)",
+  "checkpoint": "C:\\01.Myuse\\chili_adult\\ml\\models\\ftir_classifier_best.joblib",
+  "test_spectra": 31,
+  "test_physical_groups": 11,
+  "test_pure_spectra": 7,
+  "test_adulterated_spectra": 24,
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "precision_weighted": 1.0,
+  "recall_weighted": 1.0,
+  "f1_macro": 1.0,
+  "f1_weighted": 1.0,
+  "specificity": 1.0,
+  "auc_roc": 1.0,
+  "per_class": {
+    "Pure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 7
+    },
+    "Adulterated": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 24
+    }
+  },
+  "concentration_regression": {
+    "n_samples": 24,
+    "mae_percent": 0.35855606744854834,
+    "rmse_percent": 0.519003443806973,
+    "r2_score": -4.746444259914622,
+    "note": "Ridge regression predicting % w/w Sudan IV concentration. R\u00b2 is computed on the test adulterated spectra only. Negative R\u00b2 indicates the regressor does not generalise beyond the training concentration range on this small test subset."
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n        Pure       1.00      1.00      1.00         7\n Adulterated       1.00      1.00      1.00        24\n\n    accuracy                           1.00        31\n   macro avg       1.00      1.00      1.00        31\nweighted avg       1.00      1.00      1.00        31\n",
+  "academic_note": "Test set contains 31 spectra from 11 independent physical sample groups (6 replicates per group). Group-aware splitting was enforced during training (GroupShuffleSplit on group_id). 100% test accuracy reflects the high mid-IR spectral discriminability of Sudan IV azo dye vs. pure chilli powder. Generalisability to out-of-scope adulterants is NOT established."
+}

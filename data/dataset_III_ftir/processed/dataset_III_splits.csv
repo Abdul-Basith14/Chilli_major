@@ -1,0 +1,141 @@
+sample_index,column_header,sheet,label,class_name,variety,adulterant,concentration_percent,group_id,split
+0,KT1,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT1,train
+1,KT2,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT2,val
+2,KT3,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT3,train
+3,KT4,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT4,test
+4,KT5,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT5,train
+5,KT6,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT6,train
+6,KT7,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT7,train
+7,KT8,Pure_RcP,0,Pure,KT,None,0.0,Pure_KT_KT8,train
+8,JP1,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP1,train
+9,JP2,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP2,train
+10,JP3,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP3,train
+11,JP4,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP4,train
+12,JP5,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP5,train
+13,JP6,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP6,train
+14,JP7,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP7,train
+15,JP8,Pure_RcP,0,Pure,JP,None,0.0,Pure_JP_JP8,test
+16,WH1,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH1,val
+17,WH2,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH2,train
+18,WH3,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH3,train
+19,WH4,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH4,train
+20,WH5,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH5,train
+21,WH6,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH6,val
+22,WH7,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH7,train
+23,WH8,Pure_RcP,0,Pure,WH,None,0.0,Pure_WH_WH8,train
+24,UT1,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT1,test
+25,UT2,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT2,train
+26,UT3,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT3,train
+27,UT4,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT4,test
+28,UT5,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT5,test
+29,UT6,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT6,train
+30,UT7,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT7,train
+31,UT8,Pure_RcP,0,Pure,UT,None,0.0,Pure_UT_UT8,train
+32,BM1,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM1,train
+33,BM2,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM2,train
+34,BM3,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM3,val
+35,BM4,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM4,train
+36,BM5,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM5,val
+37,BM6,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM6,train
+38,BM7,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM7,train
+39,BM8,Pure_RcP,0,Pure,BM,None,0.0,Pure_BM_BM8,train
+40,CH1,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH1,test
+41,CH2,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH2,train
+42,CH3,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH3,train
+43,CH4,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH4,train
+44,CH5,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH5,train
+45,CH6,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH6,train
+46,CH7,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH7,train
+47,CH8,Pure_RcP,0,Pure,CH,None,0.0,Pure_CH_CH8,train
+48,GM1,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM1,val
+49,GM2,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM2,val
+50,GM3,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM3,train
+51,GM4,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM4,test
+52,GM5,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM5,train
+53,GM6,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM6,val
+54,GM7,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM7,train
+55,GM8,Pure_RcP,0,Pure,GM,None,0.0,Pure_GM_GM8,train
+56,GMSd_0.1(a),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.1,Adulterated_GM_0.1,test
+57,GMSd_0.1(b),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.1,Adulterated_GM_0.1,test
+58,GMSd_0.1(c),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.1,Adulterated_GM_0.1,test
+59,GMSd_0.1(d),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.1,Adulterated_GM_0.1,test
+60,GMSd_0.1(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.1,Adulterated_GM_0.1,test
+61,GMSd_0.1(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.1,Adulterated_GM_0.1,test
+62,GMSd_0.2(a),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.2,Adulterated_GM_0.2,val
+63,GMSd_0.2(b),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.2,Adulterated_GM_0.2,val
+64,GMSd_0.2(c),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.2,Adulterated_GM_0.2,val
+65,GMSd_0.2(d),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.2,Adulterated_GM_0.2,val
+66,GMSd_0.2(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.2,Adulterated_GM_0.2,val
+67,GMSd_0.2(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.2,Adulterated_GM_0.2,val
+68,GMSd_0.4(a),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.4,Adulterated_GM_0.4,train
+69,GMSd_0.4(b),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.4,Adulterated_GM_0.4,train
+70,GMSd_0.4(c),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.4,Adulterated_GM_0.4,train
+71,GMSd_0.4(d),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.4,Adulterated_GM_0.4,train
+72,GMSd_0.4(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.4,Adulterated_GM_0.4,train
+73,GMSd_0.4(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.4,Adulterated_GM_0.4,train
+74,GMSd_0.6(a),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.6,Adulterated_GM_0.6,train
+75,GMSd_0.6(b),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.6,Adulterated_GM_0.6,train
+76,GMSd_0.6(c),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.6,Adulterated_GM_0.6,train
+77,GMSd_0.6(d),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.6,Adulterated_GM_0.6,train
+78,GMSd_0.6(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.6,Adulterated_GM_0.6,train
+79,GMSd_0.6(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,0.6,Adulterated_GM_0.6,train
+80,GMSd_1.0(a),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,1.0,Adulterated_GM_1.0,train
+81,GMSd_1.0(b),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,1.0,Adulterated_GM_1.0,train
+82,GMSd_1.0(c),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,1.0,Adulterated_GM_1.0,train
+83,GMSd_1.0(d),RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,1.0,Adulterated_GM_1.0,train
+84,GMSd_1.0(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,1.0,Adulterated_GM_1.0,train
+85,GMSd_1.0(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,GM,Sudan IV,1.0,Adulterated_GM_1.0,train
+86,UTSd_0.1(a),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.1,Adulterated_UT_0.1,test
+87,UTSd_0.1(b),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.1,Adulterated_UT_0.1,test
+88,UTSd_0.1(c),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.1,Adulterated_UT_0.1,test
+89,UTSd_0.1(d),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.1,Adulterated_UT_0.1,test
+90,UTSd_0.1(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.1,Adulterated_UT_0.1,test
+91,UTSd_0.1(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.1,Adulterated_UT_0.1,test
+92,UTSd_0.2(a),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.2,Adulterated_UT_0.2,val
+93,UTSd_0.2(b),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.2,Adulterated_UT_0.2,val
+94,UTSd_0.2(c),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.2,Adulterated_UT_0.2,val
+95,UTSd_0.2(d),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.2,Adulterated_UT_0.2,val
+96,UTSd_0.2(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.2,Adulterated_UT_0.2,val
+97,UTSd_0.2(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.2,Adulterated_UT_0.2,val
+98,UTSd_0.4(a),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.4,Adulterated_UT_0.4,train
+99,UTSd_0.4(b),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.4,Adulterated_UT_0.4,train
+100,UTSd_0.4(c),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.4,Adulterated_UT_0.4,train
+101,UTSd_0.4(d),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.4,Adulterated_UT_0.4,train
+102,UTSd_0.4(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.4,Adulterated_UT_0.4,train
+103,UTSd_0.4(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.4,Adulterated_UT_0.4,train
+104,UTSd_0.6(a),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.6,Adulterated_UT_0.6,test
+105,UTSd_0.6(b),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.6,Adulterated_UT_0.6,test
+106,UTSd_0.6(c),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.6,Adulterated_UT_0.6,test
+107,UTSd_0.6(d),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.6,Adulterated_UT_0.6,test
+108,UTSd_0.6(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.6,Adulterated_UT_0.6,test
+109,UTSd_0.6(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,0.6,Adulterated_UT_0.6,test
+110,UTSd_1.0(a),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,1.0,Adulterated_UT_1.0,train
+111,UTSd_1.0(b),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,1.0,Adulterated_UT_1.0,train
+112,UTSd_1.0(c),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,1.0,Adulterated_UT_1.0,train
+113,UTSd_1.0(d),RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,1.0,Adulterated_UT_1.0,train
+114,UTSd_1.0(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,1.0,Adulterated_UT_1.0,train
+115,UTSd_1.0(a).2,RcP_Adulterted_with_SudanIV,1,Adulterated,UT,Sudan IV,1.0,Adulterated_UT_1.0,train
+116,BMSd_0.1(a),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.1,Adulterated_BM_0.1,test
+117,BMSd_0.1(b),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.1,Adulterated_BM_0.1,test
+118,BMSd_0.1(c),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.1,Adulterated_BM_0.1,test
+119,BMSd_0.1(d),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.1,Adulterated_BM_0.1,test
+120,BMSd_0.1(b).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.1,Adulterated_BM_0.1,test
+121,BMSd_0.1(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.1,Adulterated_BM_0.1,test
+122,BMSd_0.2(a),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.2,Adulterated_BM_0.2,train
+123,BMSd_0.2(b),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.2,Adulterated_BM_0.2,train
+124,BMSd_0.2(c),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.2,Adulterated_BM_0.2,train
+125,BMSd_0.2(d),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.2,Adulterated_BM_0.2,train
+126,BMSd_0.2(b).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.2,Adulterated_BM_0.2,train
+127,BMSd_0.2(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.2,Adulterated_BM_0.2,train
+128,BMSd_0.4(a),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.4,Adulterated_BM_0.4,train
+129,BMSd_0.4(b),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.4,Adulterated_BM_0.4,train
+130,BMSd_0.4(c),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.4,Adulterated_BM_0.4,train
+131,BMSd_0.4(d),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.4,Adulterated_BM_0.4,train
+132,BMSd_0.4(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.4,Adulterated_BM_0.4,train
+133,BMSd_0.4(c).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.4,Adulterated_BM_0.4,train
+134,BMSd_0.6(a),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.6,Adulterated_BM_0.6,train
+135,BMSd_0.6(b),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.6,Adulterated_BM_0.6,train
+136,BMSd_0.6(),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.6,Adulterated_BM_0.6,train
+137,BMSd_0.6(d),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.6,Adulterated_BM_0.6,train
+138,BMSd_0.6(e),RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.6,Adulterated_BM_0.6,train
+139,BMSd_0.6(a).1,RcP_Adulterted_with_SudanIV,1,Adulterated,BM,Sudan IV,0.6,Adulterated_BM_0.6,train

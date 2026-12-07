@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-09-26T06:54:49.139489+00:00",
+  "dataset_path": "C:\\01.Myuse\\chili_adult\\data\\dataset_I",
+  "structure_type": "flat",
+  "detected_splits": [],
+  "total_images_discovered": 1339,
+  "readable_images": 1339,
+  "corrupted_images": 0,
+  "class_counts": {
+    "C1_PKT": 308,
+    "C2_AKT": 1031
+  },
+  "class_mapping": {
+    "C1_PKT": "Pure",
+    "C2_AKT": "Adulterated"
+  },
+  "dimension_stats": {
+    "min_width": 224,
+    "max_width": 224,
+    "mean_width": 224.0,
+    "min_height": 224,
+    "max_height": 224,
+    "mean_height": 224.0
+  },
+  "formats": [
+    "JPEG"
+  ],
+  "color_modes": [
+    "RGB"
+  ],
+  "exact_duplicate_groups": 20,
+  "exact_duplicate_files_count": 40,
+  "perceptual_duplicate_groups": 0,
+  "perceptual_duplicate_files_count": 0
+}

@@ -1,0 +1,12 @@
+path,filename,class_folder,label,existing_split,group_id,split
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C2_AKT\img_c2_0.png,img_c2_0.png,C2_AKT,Adulterated,,,train
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C1_PKT\img_c1_4.jpg,img_c1_4.jpg,C1_PKT,Pure,,,train
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C1_PKT\img_c1_1.jpg,img_c1_1.jpg,C1_PKT,Pure,,,train
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C2_AKT\img_c2_3.png,img_c2_3.png,C2_AKT,Adulterated,,,train
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C2_AKT\img_c2_1.png,img_c2_1.png,C2_AKT,Adulterated,,,train
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C1_PKT\img_c1_2.jpg,img_c1_2.jpg,C1_PKT,Pure,,,train
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C2_AKT\img_c2_exact_duplicate.png,img_c2_exact_duplicate.png,C2_AKT,Adulterated,,,val
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C1_PKT\img_c1_3.jpg,img_c1_3.jpg,C1_PKT,Pure,,,val
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C2_AKT\img_c2_2.png,img_c2_2.png,C2_AKT,Adulterated,,,test
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C2_AKT\img_c2_4.png,img_c2_4.png,C2_AKT,Adulterated,,,test
+C:\Users\abasi\AppData\Local\Temp\tmpe721qk0v\C1_PKT\img_c1_0.jpg,img_c1_0.jpg,C1_PKT,Pure,,,test

@@ -1,0 +1,41 @@
+group_id,type,hash_value,file_path,is_primary
+1,exact,620efb355c3bf0d0fd71787251dc201c,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_227 (1).jpg,True
+1,exact,620efb355c3bf0d0fd71787251dc201c,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_227_1.jpg,False
+2,exact,50252b2272de5e24fec1e192c3f9f2c0,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_228 (1).jpg,True
+2,exact,50252b2272de5e24fec1e192c3f9f2c0,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_228_1.jpg,False
+3,exact,ffd2eb795945126b4324b70c05d5df99,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_232_1.jpg,True
+3,exact,ffd2eb795945126b4324b70c05d5df99,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_232 (1).jpg,False
+4,exact,eee537f5387ec6344f1009659c1f02ce,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_233.jpg,True
+4,exact,eee537f5387ec6344f1009659c1f02ce,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_233 (1).jpg,False
+5,exact,2f70725cd46105ebc8c87bff3baad400,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_235 (1).jpg,True
+5,exact,2f70725cd46105ebc8c87bff3baad400,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_235_2.jpg,False
+6,exact,26130df31460ceb788579b699f606f22,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_237 (1).jpg,True
+6,exact,26130df31460ceb788579b699f606f22,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_237.jpg,False
+7,exact,4768da7e074bf6c04e61f03af91116d7,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_300_1.jpg,True
+7,exact,4768da7e074bf6c04e61f03af91116d7,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_300 (1).jpg,False
+8,exact,295a81ea99aa080fd94c625110bdb78f,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_302 (1).jpg,True
+8,exact,295a81ea99aa080fd94c625110bdb78f,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_302_2.jpg,False
+9,exact,38004384c2bfe89ca3fae94761c92cdf,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_304_1.jpg,True
+9,exact,38004384c2bfe89ca3fae94761c92cdf,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_304 (1).jpg,False
+10,exact,952382d58bec749707be2cbbf507d677,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_305 (1).jpg,True
+10,exact,952382d58bec749707be2cbbf507d677,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_305_3.jpg,False
+11,exact,10045a034232f9fe04ccb6113f5767c2,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Test\patch_8 (1).jpg,True
+11,exact,10045a034232f9fe04ccb6113f5767c2,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_8_5.jpg,False
+12,exact,f7edd6d217b5ba4a4b16f8dfba608d3c,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_229 (1).jpg,True
+12,exact,f7edd6d217b5ba4a4b16f8dfba608d3c,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_229_3.jpg,False
+13,exact,9c8a57391da83d8e6c836f3458d17a8c,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_230 (1).jpg,True
+13,exact,9c8a57391da83d8e6c836f3458d17a8c,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_230_2.jpg,False
+14,exact,dd5e15c9e29a5b844f3bcc781f38672e,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_234 (1).jpg,True
+14,exact,dd5e15c9e29a5b844f3bcc781f38672e,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_234_2.jpg,False
+15,exact,457f6a8b35355355f37a063845f549de,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_236 (1).jpg,True
+15,exact,457f6a8b35355355f37a063845f549de,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_236_3.jpg,False
+16,exact,bbe6b78af5a5adb880c52bc1dd3c810b,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_3 (1).jpg,True
+16,exact,bbe6b78af5a5adb880c52bc1dd3c810b,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_3_6.jpg,False
+17,exact,4962d335e7367563ce1f2bbca7d0c0e5,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_301 (1).jpg,True
+17,exact,4962d335e7367563ce1f2bbca7d0c0e5,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_301_1.jpg,False
+18,exact,550bee79a26214fd6748eaf1924fa27f,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_4 (1).jpg,True
+18,exact,550bee79a26214fd6748eaf1924fa27f,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_4_7.jpg,False
+19,exact,7e3deead8da3133657c133fe5e0857a1,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_5 (1).jpg,True
+19,exact,7e3deead8da3133657c133fe5e0857a1,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_5_6.jpg,False
+20,exact,5a9da55d57e540d0901972c71a337170,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_6 (1).jpg,True
+20,exact,5a9da55d57e540d0901972c71a337170,C:\01.Myuse\chili_adult\data\dataset_I\C2_AKT\Train\patch_6_7.jpg,False
