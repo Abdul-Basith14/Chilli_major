@@ -1,0 +1,1 @@
+"""ChilliGuard FastAPI backend."""
