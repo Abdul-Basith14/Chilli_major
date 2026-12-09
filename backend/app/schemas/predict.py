@@ -18,6 +18,7 @@ class PredictionResponse(BaseModel):
     class_probabilities: dict[str, float] | None = None
     top5_predictions: list[Top5Prediction] | None = None
     estimated_concentration_percent: float | None = None
+    gradcam_overlay: str | None = None
     message: str | None = None
     filename: str | None = None
     file_size_bytes: int | None = Field(default=None, ge=0)

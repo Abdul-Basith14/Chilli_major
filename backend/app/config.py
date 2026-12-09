@@ -41,7 +41,7 @@ settings = Settings(
     project_root=PROJECT_ROOT,
     binary_model_path=_configured_path(
         "CHILLIGUARD_BINARY_MODEL",
-        PROJECT_ROOT / "ml" / "models" / "binary_exp_b_best.pth",
+        PROJECT_ROOT / "ml" / "models" / "binary_resnet18_best.pth",
     ),
     multiclass_model_path=_configured_path(
         "CHILLIGUARD_MULTICLASS_MODEL",

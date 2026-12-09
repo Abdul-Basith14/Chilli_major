@@ -71,6 +71,8 @@ def test_metrics_endpoint_returns_saved_evaluations_without_local_paths() -> Non
     payload = response.json()
     assert payload["binary"]["model"] == "ResNet18 Binary Classifier"
     assert payload["multiclass"]["top5_accuracy"] == 0.9634034766697164
+    assert payload["binary_benchmark"]["winner_id"] == "resnet18"
+    assert len(payload["binary_benchmark"]["candidates"]) == 5
     assert "checkpoint" not in payload["binary"]
 
 
@@ -91,9 +93,11 @@ def test_binary_and_multiclass_predictions_use_loaded_models() -> None:
     assert binary.status_code == 200, binary.text
     assert binary.json()["predicted_class"] in {"Pure", "Adulterated"}
     assert 0 <= binary.json()["confidence"] <= 1
+    assert binary.json()["gradcam_overlay"].startswith("data:image/png;base64,")
     assert multiclass.status_code == 200, multiclass.text
     assert len(multiclass.json()["top5_predictions"]) == 5
     assert multiclass.json()["predicted_class"] in multiclass.json()["class_probabilities"]
+    assert multiclass.json()["gradcam_overlay"].startswith("data:image/png;base64,")
 
 
 def test_ftir_prediction_uses_saved_pipeline_and_concentration_model() -> None:
@@ -109,9 +113,24 @@ def test_ftir_prediction_uses_saved_pipeline_and_concentration_model() -> None:
     payload = response.json()
     assert payload["predicted_class"] in {"Pure", "Adulterated"}
     assert 0 <= payload["confidence"] <= 1
+    assert payload["gradcam_overlay"] is None
     assert payload["estimated_concentration_percent"] is None or isinstance(
         payload["estimated_concentration_percent"], (int, float)
     )
+
+
+def test_gradcam_gallery_endpoints() -> None:
+    with TestClient(app) as client:
+        listing = client.get("/api/dataset/gradcam")
+        assert listing.status_code == 200
+        examples = listing.json()["examples"]
+        assert len(examples) > 0
+        image = client.get(examples[0]["url"])
+        missing = client.get("/api/dataset/gradcam/does-not-exist.png")
+
+    assert image.status_code == 200
+    assert image.headers["content-type"] == "image/png"
+    assert missing.status_code == 404
 
 
 def test_invalid_file_and_mode_are_rejected() -> None:

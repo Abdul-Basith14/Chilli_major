@@ -1,0 +1,170 @@
+{
+  "split_source": "dataset_I_phase2_splits.csv",
+  "train_images": 895,
+  "val_images": 158,
+  "test_images": 278,
+  "selection_criterion": "0.5 * val_balanced_accuracy + 0.5 * val_f1_macro",
+  "winner_id": "resnet18",
+  "winner_label": "ResNet18 (Fine-Tuned)",
+  "candidates": [
+    {
+      "id": "resnet18_phase2_baseline",
+      "label": "ResNet18 (Phase 2 Baseline)",
+      "arch": "resnet18",
+      "checkpoint": "binary_exp_b_best.pth",
+      "size_mb": 42.73,
+      "latency_cpu": {
+        "mean_ms": 28.73,
+        "p95_ms": 33.34
+      },
+      "val_metrics": {
+        "accuracy": 0.7468354430379747,
+        "balanced_accuracy": 0.6752289479562207,
+        "f1_macro": 0.6652542372881356,
+        "f1_weighted": 0.7531109204033469,
+        "precision_macro": 0.6586450960566228,
+        "recall_macro": 0.6752289479562207,
+        "auc_roc": 0.7775295957114139
+      },
+      "test_metrics": {
+        "accuracy": 0.8201438848920863,
+        "balanced_accuracy": 0.8267622461170848,
+        "f1_macro": 0.7754732829359695,
+        "f1_weighted": 0.8309512885911469,
+        "precision_macro": 0.7557269752220663,
+        "recall_macro": 0.8267622461170848,
+        "auc_roc": 0.8898596176821983
+      },
+      "val_selection_score": 0.6702415926221781
+    },
+    {
+      "id": "resnet18",
+      "label": "ResNet18 (Fine-Tuned)",
+      "arch": "resnet18",
+      "checkpoint": "binary_resnet18_best.pth",
+      "size_mb": 42.71,
+      "latency_cpu": {
+        "mean_ms": 36.21,
+        "p95_ms": 42.15
+      },
+      "best_epoch": 9,
+      "train_seconds": 422.32,
+      "val_metrics": {
+        "accuracy": 0.9683544303797469,
+        "balanced_accuracy": 0.9699575608666517,
+        "f1_macro": 0.9570722164864425,
+        "f1_weighted": 0.9687722901535729,
+        "precision_macro": 0.9457627118644067,
+        "recall_macro": 0.9699575608666517,
+        "auc_roc": 0.9932990842081751
+      },
+      "test_metrics": {
+        "accuracy": 0.935251798561151,
+        "balanced_accuracy": 0.9468339307048985,
+        "f1_macro": 0.9132515082171833,
+        "f1_weighted": 0.9374518275955478,
+        "precision_macro": 0.8897863470557582,
+        "recall_macro": 0.9468339307048985,
+        "auc_roc": 0.989247311827957
+      },
+      "val_selection_score": 0.9635148886765471
+    },
+    {
+      "id": "efficientnet_b0",
+      "label": "EfficientNet-B0",
+      "arch": "efficientnet_b0",
+      "checkpoint": "binary_efficientnet_b0_best.pth",
+      "size_mb": 15.57,
+      "latency_cpu": {
+        "mean_ms": 32.52,
+        "p95_ms": 38.12
+      },
+      "best_epoch": 9,
+      "train_seconds": 372.04,
+      "val_metrics": {
+        "accuracy": 0.7658227848101266,
+        "balanced_accuracy": 0.8377261559079741,
+        "f1_macro": 0.7409032486814697,
+        "f1_weighted": 0.7836224534734529,
+        "precision_macro": 0.7441860465116279,
+        "recall_macro": 0.8377261559079741,
+        "auc_roc": 0.9160151887424614
+      },
+      "test_metrics": {
+        "accuracy": 0.7589928057553957,
+        "balanced_accuracy": 0.8449074074074074,
+        "f1_macro": 0.7328265079251237,
+        "f1_weighted": 0.7791438627051452,
+        "precision_macro": 0.7403100775193798,
+        "recall_macro": 0.8449074074074074,
+        "auc_roc": 0.9737903225806451
+      },
+      "val_selection_score": 0.7893147022947219
+    },
+    {
+      "id": "convnext_tiny",
+      "label": "ConvNeXt-Tiny",
+      "arch": "convnext_tiny",
+      "checkpoint": "binary_convnext_tiny_best.pth",
+      "size_mb": 106.19,
+      "latency_cpu": {
+        "mean_ms": 74.99,
+        "p95_ms": 79.45
+      },
+      "best_epoch": 10,
+      "train_seconds": 960.78,
+      "val_metrics": {
+        "accuracy": 0.930379746835443,
+        "balanced_accuracy": 0.9357828903283449,
+        "f1_macro": 0.9086945101129498,
+        "f1_weighted": 0.9323511319920333,
+        "precision_macro": 0.8889553429027113,
+        "recall_macro": 0.9357828903283449,
+        "auc_roc": 0.9749832477105205
+      },
+      "test_metrics": {
+        "accuracy": 0.8812949640287769,
+        "balanced_accuracy": 0.9236111111111112,
+        "f1_macro": 0.8535510751400794,
+        "f1_weighted": 0.8888614791802399,
+        "precision_macro": 0.8263157894736842,
+        "recall_macro": 0.9236111111111112,
+        "auc_roc": 0.991263440860215
+      },
+      "val_selection_score": 0.9222387002206474
+    },
+    {
+      "id": "ensemble_resnet18_convnext_tiny",
+      "label": "Ensemble (ResNet18 (Fine-Tuned) + ConvNeXt-Tiny)",
+      "arch": "ensemble",
+      "members": [
+        "binary_resnet18_best.pth",
+        "binary_convnext_tiny_best.pth"
+      ],
+      "size_mb": 148.9,
+      "latency_cpu": {
+        "mean_ms": 110.85,
+        "p95_ms": 125.21
+      },
+      "val_metrics": {
+        "accuracy": 0.9556962025316456,
+        "balanced_accuracy": 0.9616930980567344,
+        "f1_macro": 0.9409282700421941,
+        "f1_weighted": 0.9566308818031298,
+        "precision_macro": 0.9242610837438423,
+        "recall_macro": 0.9616930980567344,
+        "auc_roc": 0.9944159035068126
+      },
+      "test_metrics": {
+        "accuracy": 0.935251798561151,
+        "balanced_accuracy": 0.9583333333333333,
+        "f1_macro": 0.9148805878750765,
+        "f1_weighted": 0.9379479882107784,
+        "precision_macro": 0.8875,
+        "recall_macro": 0.9583333333333333,
+        "auc_roc": 0.9954450418160096
+      },
+      "val_selection_score": 0.9513106840494643
+    }
+  ]
+}

@@ -38,6 +38,7 @@ class ModelService:
     def __init__(self, config: Settings = settings) -> None:
         self.config = config
         self._binary_model: Any | None = None
+        self._binary_model_name: str = "ResNet18 Binary Classifier"
         self._multiclass_model: Any | None = None
         self._multiclass_idx_to_class: dict[int, str] = {}
         self._ftir_payload: dict[str, Any] | None = None
@@ -48,6 +49,7 @@ class ModelService:
         }
         self._load_attempted = False
         self._load_lock = threading.Lock()
+        self._inference_lock = threading.Lock()
 
     @property
     def device_name(self) -> str:
@@ -95,18 +97,34 @@ class ModelService:
         try:
             import torch
 
-            from ml.models.binary_cnn import BinaryCNN
+            from ml.models.binary_cnn import BinaryBackboneClassifier, BinaryCNN
 
             checkpoint = torch.load(path, map_location=self.device_name, weights_only=True)
             state_dict = checkpoint.get("model_state_dict") if isinstance(checkpoint, dict) else None
             if not isinstance(state_dict, dict):
                 raise ValueError("Checkpoint does not contain model_state_dict.")
-            model = BinaryCNN(num_classes=2, pretrained=False, freeze_backbone=False)
+            arch = checkpoint.get("arch")
+            if arch:
+                model = BinaryBackboneClassifier(
+                    arch=arch,
+                    num_classes=int(checkpoint.get("num_classes", 2)),
+                    pretrained=False,
+                    fine_tune_mode=str(checkpoint.get("fine_tune_mode", "partial")),
+                )
+                pretty_names = {
+                    "resnet18": "ResNet18 (Fine-Tuned)",
+                    "efficientnet_b0": "EfficientNet-B0",
+                    "convnext_tiny": "ConvNeXt-Tiny",
+                }
+                self._binary_model_name = pretty_names.get(str(arch).lower(), str(arch))
+            else:
+                model = BinaryCNN(num_classes=2, pretrained=False, freeze_backbone=False)
+                self._binary_model_name = "ResNet18 Binary Classifier"
             model.load_state_dict(state_dict, strict=True)
             model.to(self.device_name)
             model.eval()
             self._binary_model = model
-            logger.info("Binary classifier loaded from %s.", path.name)
+            logger.info("Binary classifier loaded from %s (%s).", path.name, self._binary_model_name)
         except Exception as exc:
             self._errors["binary"] = f"Binary checkpoint could not be loaded ({type(exc).__name__})."
             logger.exception("Could not load binary checkpoint %s.", path)
@@ -174,7 +192,7 @@ class ModelService:
         models = {
             "binary": {
                 "ready": self._binary_model is not None,
-                "model_name": "ResNet18 Binary Classifier",
+                "model_name": self._binary_model_name,
                 "checkpoint": self.config.binary_model_path.name,
                 "error": self._errors["binary"],
             },
@@ -229,15 +247,38 @@ class ModelService:
             return self.predict_ftir(file_bytes, filename)
         raise InvalidSampleError("Unsupported prediction mode.")
 
-    def _image_tensor(self, image_bytes: bytes):
+    def _decode_image_and_tensor(self, image_bytes: bytes):
         from ml.utils.transforms import get_eval_transforms
 
         try:
             with Image.open(io.BytesIO(image_bytes)) as image:
                 rgb_image = image.convert("RGB")
-                return get_eval_transforms(IMAGE_SIZE)(rgb_image).unsqueeze(0)
+                tensor = get_eval_transforms(IMAGE_SIZE)(rgb_image).unsqueeze(0)
+                return rgb_image, tensor
         except (UnidentifiedImageError, OSError, ValueError) as exc:
             raise InvalidSampleError("Uploaded file is not a valid, readable image.") from exc
+
+    def _run_image_gradcam(self, model: Any, image_bytes: bytes) -> tuple[list[float], str]:
+        import torch
+
+        from ml.utils.gradcam import generate_gradcam_overlay
+
+        rgb_image, tensor = self._decode_image_and_tensor(image_bytes)
+        tensor = tensor.to(self.device_name)
+        target_layer = (
+            model.gradcam_target_layer()
+            if hasattr(model, "gradcam_target_layer")
+            else model.model.layer4[-1]
+        )
+        with self._inference_lock:
+            logits, gradcam_overlay = generate_gradcam_overlay(
+                model=model,
+                target_layer=target_layer,
+                input_tensor=tensor,
+                rgb_image=rgb_image,
+            )
+        probabilities = torch.softmax(logits, dim=1)[0].cpu().tolist()
+        return probabilities, gradcam_overlay
 
     def predict_binary(self, image_bytes: bytes) -> dict[str, Any]:
         self.load_models()
@@ -245,12 +286,11 @@ class ModelService:
             raise ModelUnavailableError(
                 self._errors["binary"] or "Binary classification model is not loaded."
             )
-        import torch
 
         try:
-            tensor = self._image_tensor(image_bytes).to(self.device_name)
-            with torch.inference_mode():
-                probabilities = torch.softmax(self._binary_model(tensor), dim=1)[0].cpu().tolist()
+            probabilities, gradcam_overlay = self._run_image_gradcam(
+                self._binary_model, image_bytes
+            )
             predicted_index = int(np.argmax(probabilities))
             return {
                 "status": "prediction_ready",
@@ -261,6 +301,7 @@ class ModelService:
                     class_name: float(probabilities[index])
                     for index, class_name in enumerate(IMAGE_CLASSES)
                 },
+                "gradcam_overlay": gradcam_overlay,
                 "message": "Binary prediction complete.",
             }
         except InvalidSampleError:
@@ -274,14 +315,11 @@ class ModelService:
             raise ModelUnavailableError(
                 self._errors["multiclass"] or "Multiclass classification model is not loaded."
             )
-        import torch
 
         try:
-            tensor = self._image_tensor(image_bytes).to(self.device_name)
-            with torch.inference_mode():
-                probabilities = (
-                    torch.softmax(self._multiclass_model(tensor), dim=1)[0].cpu().tolist()
-                )
+            probabilities, gradcam_overlay = self._run_image_gradcam(
+                self._multiclass_model, image_bytes
+            )
             ordered = sorted(
                 (
                     (self._multiclass_idx_to_class[index], float(probability))
@@ -304,6 +342,7 @@ class ModelService:
                     {"class_name": name, "probability": probability}
                     for name, probability in ordered[:5]
                 ],
+                "gradcam_overlay": gradcam_overlay,
                 "message": "Multiclass prediction complete.",
             }
         except InvalidSampleError:

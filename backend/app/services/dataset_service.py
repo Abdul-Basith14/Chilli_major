@@ -88,19 +88,46 @@ class DatasetService:
             "binary": self._read_json("phase6_binary_evaluation.json"),
             "multiclass": self._read_json("phase6_multiclass_evaluation.json"),
             "ftir": self._read_json("phase6_ftir_evaluation.json"),
+            "binary_benchmark": self._read_json("binary_architecture_benchmark.json"),
         }
         return {
             "status": "ready" if any(value is not None for value in metrics.values()) else "not_trained",
             **metrics,
         }
 
-    def chart_path(self, chart_name: str) -> Path | None:
+    def _safe_figure_path(self, directory: Path, chart_name: str) -> Path | None:
         if Path(chart_name).name != chart_name:
             return None
-        candidate = (self.figures_dir / chart_name).resolve()
-        if candidate.parent != self.figures_dir or not candidate.is_file():
+        resolved_dir = directory.resolve()
+        candidate = (resolved_dir / chart_name).resolve()
+        if candidate.parent != resolved_dir or not candidate.is_file():
             return None
         return candidate
+
+    def chart_path(self, chart_name: str) -> Path | None:
+        return self._safe_figure_path(self.figures_dir, chart_name)
+
+    def gradcam_chart_path(self, chart_name: str) -> Path | None:
+        return self._safe_figure_path(self.figures_dir / "gradcam", chart_name)
+
+    def gradcam_examples(self) -> dict[str, Any]:
+        gradcam_dir = self.figures_dir / "gradcam"
+        if not gradcam_dir.is_dir():
+            return {"status": "missing", "examples": []}
+        examples = []
+        for path in sorted(gradcam_dir.glob("*.png")):
+            stem = path.stem
+            mode = "binary" if stem.startswith("binary_") else "multiclass"
+            label = stem.replace("_", " ").title()
+            examples.append(
+                {
+                    "name": path.name,
+                    "mode": mode,
+                    "label": label,
+                    "url": f"/api/dataset/gradcam/{path.name}",
+                }
+            )
+        return {"status": "ready" if examples else "missing", "examples": examples}
 
 
 dataset_service = DatasetService()

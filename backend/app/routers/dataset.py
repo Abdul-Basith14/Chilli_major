@@ -30,3 +30,16 @@ async def get_dataset_chart(chart_name: str) -> FileResponse:
     if chart is None:
         raise HTTPException(status_code=404, detail="Dataset chart was not found.")
     return FileResponse(chart)
+
+
+@router.get("/gradcam")
+async def list_gradcam_examples() -> dict:
+    return dataset_service.gradcam_examples()
+
+
+@router.get("/gradcam/{chart_name}")
+async def get_gradcam_chart(chart_name: str) -> FileResponse:
+    chart = dataset_service.gradcam_chart_path(chart_name)
+    if chart is None:
+        raise HTTPException(status_code=404, detail="Grad-CAM figure was not found.")
+    return FileResponse(chart)

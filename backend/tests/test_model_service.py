@@ -68,3 +68,57 @@ def test_spectral_parser_reads_project_workbook() -> None:
 
     assert parsed.shape == (1, 1610)
     assert np.isfinite(parsed).all()
+
+
+def test_gradcam_overlay_returns_valid_png_data_uri() -> None:
+    import base64
+    from io import BytesIO
+
+    import torch
+    from PIL import Image
+
+    from ml.models.binary_cnn import BinaryCNN
+    from ml.utils.gradcam import generate_gradcam_overlay
+
+    model = BinaryCNN(num_classes=2, pretrained=False, freeze_backbone=True)
+    model.eval()
+    image = Image.new("RGB", (64, 48), color=(180, 40, 30))
+    tensor = torch.randn(1, 3, 224, 224)
+
+    logits, data_uri = generate_gradcam_overlay(
+        model=model,
+        target_layer=model.model.layer4[-1],
+        input_tensor=tensor,
+        rgb_image=image,
+    )
+
+    assert logits.shape == (1, 2)
+    assert data_uri.startswith("data:image/png;base64,")
+    raw_png = base64.b64decode(data_uri.split(",", 1)[1])
+    with Image.open(BytesIO(raw_png)) as overlay:
+        assert overlay.format == "PNG"
+        assert overlay.size == (64, 48)
+
+
+@pytest.mark.parametrize("arch", ["resnet18", "efficientnet_b0", "convnext_tiny"])
+def test_binary_backbone_gradcam_works_for_all_benchmarked_architectures(arch: str) -> None:
+    import torch
+    from PIL import Image
+
+    from ml.models.binary_cnn import BinaryBackboneClassifier
+    from ml.utils.gradcam import generate_gradcam_overlay
+
+    model = BinaryBackboneClassifier(arch=arch, num_classes=2, pretrained=False, fine_tune_mode="partial")
+    model.eval()
+    image = Image.new("RGB", (48, 48), color=(160, 40, 30))
+    tensor = torch.randn(1, 3, 224, 224)
+
+    logits, data_uri = generate_gradcam_overlay(
+        model=model,
+        target_layer=model.gradcam_target_layer(),
+        input_tensor=tensor,
+        rgb_image=image,
+    )
+
+    assert logits.shape == (1, 2)
+    assert data_uri.startswith("data:image/png;base64,")
