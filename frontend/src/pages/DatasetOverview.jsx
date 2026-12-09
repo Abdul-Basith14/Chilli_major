@@ -21,7 +21,7 @@ export default function DatasetOverview() {
     try {
       const statusRes = await fetchDatasetStatus()
       setStatus(statusRes)
-      if (statusRes.has_inspection_report) {
+      if (statusRes?.status === 'ready' || statusRes?.has_inspection_report) {
         const reportRes = await fetchDatasetReport()
         setReport(reportRes)
       }
@@ -60,9 +60,12 @@ export default function DatasetOverview() {
     )
   }
 
-  const summary = report?.summary || {}
+  const isReady = status?.status === 'ready' || Boolean(status?.exists)
+  const hasReport = Boolean(status?.summary || status?.has_inspection_report)
+  const summary = report?.dataset_summary || report?.summary || status?.summary || {}
   const dimStats = summary?.dimension_stats || {}
   const classCounts = summary?.class_counts || status?.class_counts || {}
+  const structureLabel = summary?.structure_type || status?.structure_type || 'ready'
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
@@ -71,21 +74,21 @@ export default function DatasetOverview() {
         <div>
           <h1 className="text-2xl font-bold text-ink-50 tracking-tight flex items-center gap-3">
             <span>Dataset Overview & Quality Inspection</span>
-            {status?.exists ? (
-              <StatusBadge status="ready" label={status.structure_type} />
+            {isReady ? (
+              <StatusBadge status="ready" label={structureLabel} />
             ) : (
-              <StatusBadge status="error" label="Path Missing" />
+              <StatusBadge status="error" label="Metadata Missing" />
             )}
           </h1>
           <p className="text-xs text-ink-400 mt-1 font-mono">
-            Configured Path: <span className="text-olive-400">{status?.dataset_path}</span>
+            Dataset Source: <span className="text-olive-400">{status?.dataset_path || 'data/dataset_I (saved inspection report)'}</span>
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={handleRunInspection}
-            disabled={inspecting || !status?.exists}
+            disabled={inspecting || !isReady}
             className="btn-primary flex items-center gap-2 disabled:opacity-50 text-xs px-4 py-2.5"
           >
             {inspecting ? (
@@ -99,7 +102,7 @@ export default function DatasetOverview() {
                   <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   <path d="M9 12l2 2 4-4" />
                 </svg>
-                <span>{status?.has_inspection_report ? 'Re-Run Inspection' : 'Run Dataset Inspection'}</span>
+                <span>{hasReport ? 'Refresh Inspection Report' : 'Run Dataset Inspection'}</span>
               </>
             )}
           </button>
@@ -118,30 +121,29 @@ export default function DatasetOverview() {
       )}
 
       {/* Missing dataset path empty state */}
-      {!status?.exists && (
+      {!isReady && (
         <div className="glass-card p-8 text-center space-y-4">
           <div className="text-4xl">📁</div>
-          <h3 className="text-base font-semibold text-ink-100">Dataset Directory Not Found</h3>
+          <h3 className="text-base font-semibold text-ink-100">Dataset Metadata Not Found</h3>
           <p className="text-xs text-ink-400 max-w-lg mx-auto">
-            The configured dataset path <code className="text-olive-400 font-mono">{status?.dataset_path}</code> does not exist on the host server.
-            Please set <code className="text-ink-200">DATASET_I_PATH</code> in your <code className="text-ink-200">.env</code> file.
+            No saved dataset inspection metadata was found in <code className="text-ink-200">reports/metrics/dataset_summary.json</code>.
           </p>
         </div>
       )}
 
       {/* Not inspected state */}
-      {status?.exists && !status?.has_inspection_report && !inspecting && (
+      {isReady && !hasReport && !inspecting && (
         <div className="glass-card p-8 text-center space-y-4">
           <div className="text-4xl">🔍</div>
           <h3 className="text-base font-semibold text-ink-100">Dataset Discovered But Not Inspected</h3>
           <p className="text-xs text-ink-400 max-w-lg mx-auto">
-            Click <strong>"Run Dataset Inspection"</strong> above to scan file formats, verify image headers, check for duplicates, and generate exploratory reports.
+            Click <strong>"Run Dataset Inspection"</strong> above to load the dataset inspection summary.
           </p>
         </div>
       )}
 
       {/* Inspected results dashboard */}
-      {status?.has_inspection_report && (
+      {hasReport && (
         <>
           {/* Key Metric Summary Cards */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -309,14 +311,14 @@ export default function DatasetOverview() {
             </div>
           )}
 
-          {/* Tab Content 3: Executive Markdown Report */}
+          {/* Tab Content 3: Saved Inspection Report */}
           {activeTab === 'report' && (
             <div className="glass-card p-6 space-y-4">
               <h3 className="text-sm font-semibold text-ink-100 border-b border-olive-subtle pb-3">
-                Executive Inspection Report (<code className="text-olive-400">dataset_inspection_report.md</code>)
+                Saved Dataset & Evaluation Report (<code className="text-olive-400">dataset_summary.json</code>)
               </h3>
               <pre className="text-xs text-ink-200 font-mono bg-surface-950 p-4 rounded-xl border border-olive-subtle whitespace-pre-wrap leading-relaxed overflow-x-auto">
-                {report?.markdown_report}
+                {report?.markdown_report || JSON.stringify(report || summary, null, 2)}
               </pre>
             </div>
           )}
