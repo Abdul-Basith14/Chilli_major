@@ -133,6 +133,18 @@ def test_gradcam_gallery_endpoints() -> None:
     assert missing.status_code == 404
 
 
+def test_dataset_status_includes_all_three_datasets_and_splits() -> None:
+    with TestClient(app) as client:
+        status_res = client.get("/api/dataset/status")
+        ftir_chart = client.get("/api/dataset/ftir-charts/phase6_ftir_split_distribution.png")
+
+    assert status_res.status_code == 200
+    datasets = status_res.json()["datasets"]
+    assert [d["id"] for d in datasets] == ["dataset_I", "dataset_II", "dataset_III"]
+    assert all(len(d["splits"]) >= 3 for d in datasets)
+    assert ftir_chart.status_code == 200
+
+
 def test_invalid_file_and_mode_are_rejected() -> None:
     with TestClient(app) as client:
         unsupported = client.post(

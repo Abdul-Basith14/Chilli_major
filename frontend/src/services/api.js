@@ -85,6 +85,13 @@ export function getDatasetChartUrl(chartName) {
 }
 
 /**
+ * Get FTIR chart URL for dataset visualizations
+ */
+export function getFtirChartUrl(chartName) {
+  return `${BASE_URL}/api/dataset/ftir-charts/${chartName}`
+}
+
+/**
  * GET /api/dataset/gradcam
  */
 export async function fetchGradcamExamples() {

@@ -10,6 +10,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 import pandas as pd
 import torch
@@ -393,6 +394,225 @@ def chart_06_live_gradcam_showcase(test_df: pd.DataFrame) -> Path:
     return out
 
 
+def _draw_box(
+    ax: plt.Axes,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    body: str,
+    fc: str,
+    ec: str,
+    title_color: str = "#111827",
+) -> None:
+    box = FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle="round,pad=0.012,rounding_size=0.018",
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=1.5,
+        zorder=2,
+    )
+    ax.add_patch(box)
+    ax.text(
+        x + w / 2,
+        y + h - 0.028,
+        title,
+        ha="center",
+        va="top",
+        fontsize=9.5,
+        fontweight="bold",
+        color=title_color,
+        zorder=3,
+    )
+    ax.text(
+        x + w / 2,
+        y + (h - 0.036) / 2,
+        body,
+        ha="center",
+        va="center",
+        fontsize=8.0,
+        color="#374151",
+        linespacing=1.35,
+        zorder=3,
+    )
+
+
+def _draw_arrow(ax: plt.Axes, x1: float, y1: float, x2: float, y2: float, label: str = "") -> None:
+    ax.annotate(
+        "",
+        xy=(x2, y2),
+        xytext=(x1, y1),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.55", color="#4b5563", lw=1.4),
+        zorder=1,
+    )
+    if label:
+        ax.text(
+            (x1 + x2) / 2,
+            (y1 + y2) / 2 + 0.012,
+            label,
+            ha="center",
+            va="bottom",
+            fontsize=7.5,
+            color="#374151",
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
+        )
+
+
+def chart_07_system_architecture() -> Path:
+    fig, ax = plt.subplots(figsize=(13.5, 7.6))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    ax.text(
+        0.5,
+        0.965,
+        "ChilliGuard — System Architecture",
+        ha="center",
+        va="top",
+        fontsize=15,
+        fontweight="bold",
+        color="#111827",
+    )
+    ax.text(
+        0.5,
+        0.932,
+        "End-to-End Web Platform for Red Chilli Powder Adulteration Detection & Explainable AI",
+        ha="center",
+        va="top",
+        fontsize=9.5,
+        color="#4b5563",
+    )
+
+    # Layer 1: Presentation / Frontend
+    _draw_box(
+        ax,
+        0.04,
+        0.74,
+        0.27,
+        0.15,
+        "1. Client UI (React 18 + Vite)",
+        "Dashboard · Dataset Overview\nSample Detection (/detect)\nModel Performance · About",
+        fc="#eff6ff",
+        ec="#2563eb",
+        title_color="#1e40af",
+    )
+
+    # Layer 2: API Gateway / FastAPI
+    _draw_box(
+        ax,
+        0.37,
+        0.74,
+        0.28,
+        0.15,
+        "2. FastAPI Backend (REST + SPA)",
+        "POST /api/predict (binary | multiclass | ftir)\nGET /api/model/status & /metrics\nGET /api/dataset/* & Grad-CAM Gallery",
+        fc="#ecfdf5",
+        ec="#059669",
+        title_color="#065f46",
+    )
+
+    # Layer 3: Output / Explainability
+    _draw_box(
+        ax,
+        0.71,
+        0.74,
+        0.25,
+        0.15,
+        "3. Prediction & XAI Output",
+        "Verdict + Confidence Score\nTop-5 Class Probabilities\nGrad-CAM Heatmap Overlay (PNG)\nSudan IV Concentration (% w/w)",
+        fc="#fefce8",
+        ec="#ca8a04",
+        title_color="#854d0e",
+    )
+
+    _draw_arrow(ax, 0.31, 0.815, 0.37, 0.815, "HTTP / JSON")
+    _draw_arrow(ax, 0.65, 0.815, 0.71, 0.815, "Response")
+
+    # Layer 4: Inference & Preprocessing Pipelines
+    _draw_box(
+        ax,
+        0.04,
+        0.38,
+        0.28,
+        0.24,
+        "Binary Image Pipeline",
+        "Input: RGB Image (JPEG/PNG/WebP)\nResize 224x224 + ImageNet Norm\nModel: ResNet18 (Fine-Tuned)\n93.5% Acc · 0.989 AUC (N=278)\nGrad-CAM on layer4[-1]",
+        fc="#f0fdf4",
+        ec="#16a34a",
+        title_color="#166534",
+    )
+    _draw_box(
+        ax,
+        0.36,
+        0.38,
+        0.28,
+        0.24,
+        "19-Class Image Pipeline",
+        "Input: RGB Image (224x224)\nModel: ResNet18 Partial Fine-Tune\n19 Adulterant & % Classes\n96.3% Top-5 Acc (N=1,093)\nGrad-CAM on layer4[-1]",
+        fc="#faf5ff",
+        ec="#7c3aed",
+        title_color="#5b21b6",
+    )
+    _draw_box(
+        ax,
+        0.68,
+        0.38,
+        0.28,
+        0.24,
+        "ATR-FTIR Spectral Pipeline",
+        "Input: CSV / XLSX / XLS / NPY\nResample to 1,610 Wavenumbers\nSNV + Linear SVM (100% Acc, N=31)\nSG 1st Deriv + SNV + Ridge\nEstimates Sudan IV % w/w",
+        fc="#fff7ed",
+        ec="#ea580c",
+        title_color="#9a3412",
+    )
+
+    _draw_arrow(ax, 0.45, 0.74, 0.18, 0.62, "binary")
+    _draw_arrow(ax, 0.51, 0.74, 0.50, 0.62, "multiclass")
+    _draw_arrow(ax, 0.57, 0.74, 0.82, 0.62, "ftir")
+
+    # Layer 5: Storage / Artifacts
+    _draw_box(
+        ax,
+        0.04,
+        0.10,
+        0.44,
+        0.17,
+        "Trained Checkpoints & Model Artifacts (ml/models/)",
+        "binary_resnet18_best.pth · binary_efficientnet_b0_best.pth · binary_convnext_tiny_best.pth\nmulticlass_exp_c_best.pth · ftir_classifier_best.joblib",
+        fc="#f9fafb",
+        ec="#6b7280",
+        title_color="#1f2937",
+    )
+    _draw_box(
+        ax,
+        0.52,
+        0.10,
+        0.44,
+        0.17,
+        "Datasets, Splits & Evaluation Reports (data/ & reports/)",
+        "Dataset I (1,339 RGB, leak-free splits) · Dataset III (ATR-FTIR spectra)\nEvaluation JSONs · Benchmark Metrics · EDA & Grad-CAM Figures",
+        fc="#f9fafb",
+        ec="#6b7280",
+        title_color="#1f2937",
+    )
+
+    _draw_arrow(ax, 0.18, 0.38, 0.22, 0.27)
+    _draw_arrow(ax, 0.50, 0.38, 0.34, 0.27)
+    _draw_arrow(ax, 0.82, 0.38, 0.44, 0.27)
+    _draw_arrow(ax, 0.74, 0.27, 0.82, 0.38)
+
+    fig.tight_layout()
+    out = OUT_DIR / "07_system_architecture.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     bench = json.loads((METRICS_DIR / "binary_architecture_benchmark.json").read_text(encoding="utf-8"))
@@ -414,6 +634,7 @@ def main() -> None:
         chart_04_confusion_and_roc(test_loader, test_labels),
         chart_05_multimodal_summary(bench),
         chart_06_live_gradcam_showcase(test_df),
+        chart_07_system_architecture(),
     ]
     for path in generated:
         print(f"Generated: {path}", flush=True)

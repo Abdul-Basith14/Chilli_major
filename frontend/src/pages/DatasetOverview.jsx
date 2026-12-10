@@ -4,6 +4,7 @@ import {
   triggerDatasetInspection,
   fetchDatasetReport,
   getDatasetChartUrl,
+  getFtirChartUrl,
 } from '../services/api'
 import StatusBadge from '../components/StatusBadge'
 
@@ -65,7 +66,21 @@ export default function DatasetOverview() {
   const summary = report?.dataset_summary || report?.summary || status?.summary || {}
   const dimStats = summary?.dimension_stats || {}
   const classCounts = summary?.class_counts || status?.class_counts || {}
+  const datasets = status?.datasets || []
   const structureLabel = summary?.structure_type || status?.structure_type || 'ready'
+
+  const splitBarColors = {
+    train: 'bg-blue-500',
+    val: 'bg-cyan-400',
+    test: 'bg-emerald-500',
+    excluded: 'bg-ink-600',
+  }
+  const splitDotColors = {
+    train: 'bg-blue-500',
+    val: 'bg-cyan-400',
+    test: 'bg-emerald-500',
+    excluded: 'bg-ink-600',
+  }
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
@@ -214,7 +229,83 @@ export default function DatasetOverview() {
 
           {/* Tab Content 1: Overview */}
           {activeTab === 'overview' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-6">
+              {/* All 3 Datasets & Train/Val/Test Split Proportions */}
+              {datasets.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-sm font-semibold text-ink-100 uppercase tracking-wider">
+                      All Datasets &amp; Train / Validation / Test Split Proportions
+                    </h2>
+                    <span className="text-[11px] text-ink-400 font-mono">
+                      3 Modalities · Leak-Free &amp; Group-Aware Splits
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4">
+                    {datasets.map((ds) => (
+                      <div key={ds.id} className="glass-card p-5 space-y-4 border border-surface-700/60">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-bold text-ink-100">{ds.title}</h3>
+                            <p className="text-xs text-ink-400 mt-0.5">
+                              {ds.modality} · {ds.task}
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                            <span className="px-2.5 py-1 rounded bg-surface-800 text-ink-200 border border-surface-700">
+                              Total: {ds.total_samples.toLocaleString()}
+                            </span>
+                            <span className="px-2.5 py-1 rounded bg-olive-950/50 text-olive-300 border border-olive-700/40">
+                              Clean: {ds.clean_samples.toLocaleString()}
+                            </span>
+                            <span className="px-2.5 py-1 rounded bg-surface-800 text-ink-300 border border-surface-700">
+                              {ds.num_classes} {ds.num_classes === 1 ? 'Class' : 'Classes'}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Proportional Split Bar */}
+                        <div className="space-y-1.5">
+                          <div className="h-3 w-full rounded-full overflow-hidden bg-surface-900 flex">
+                            {ds.splits.map((sp) => (
+                              <div
+                                key={sp.key}
+                                className={`${splitBarColors[sp.key] || 'bg-ink-500'} h-full transition-all duration-300`}
+                                style={{ width: `${sp.percent_total}%` }}
+                                title={`${sp.label}: ${sp.count.toLocaleString()} (${sp.percent_total}%)`}
+                              />
+                            ))}
+                          </div>
+                          <p className="text-[11px] text-ink-500">{ds.split_method}</p>
+                        </div>
+
+                        {/* Split Breakdown Grid */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                          {ds.splits.map((sp) => (
+                            <div key={sp.key} className="p-3 rounded-lg bg-surface-900/80 border border-surface-800 space-y-1">
+                              <div className="flex items-center gap-1.5 text-[11px] text-ink-400">
+                                <span className={`w-2 h-2 rounded-full ${splitDotColors[sp.key] || 'bg-ink-500'}`} />
+                                <span>{sp.label}</span>
+                              </div>
+                              <p className="text-base font-bold font-mono text-ink-100">
+                                {sp.count.toLocaleString()}
+                              </p>
+                              <p className="text-[10px] font-mono text-ink-400">
+                                {sp.key === 'excluded'
+                                  ? `${sp.percent_total}% of total`
+                                  : `${sp.percent_clean}% of clean (${sp.percent_total}% total)`}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Class Breakdown */}
               <div className="glass-card p-5 space-y-4">
                 <h3 className="text-sm font-semibold text-ink-100 flex items-center justify-between">
@@ -275,6 +366,7 @@ export default function DatasetOverview() {
                   💡 <strong>Preprocessing note:</strong> All images will be resized to 224×224 pixels during training.
                 </div>
               </div>
+              </div>
             </div>
           )}
 
@@ -282,7 +374,7 @@ export default function DatasetOverview() {
           {activeTab === 'charts' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="glass-card p-4 space-y-3">
-                <h3 className="text-sm font-semibold text-ink-100">Class Distribution Chart</h3>
+                <h3 className="text-sm font-semibold text-ink-100">Dataset I — Binary Class Distribution</h3>
                 <div className="bg-surface-950 p-2 rounded-lg border border-olive-subtle overflow-hidden">
                   <img
                     src={getDatasetChartUrl('class_distribution.png')}
@@ -296,11 +388,39 @@ export default function DatasetOverview() {
               </div>
 
               <div className="glass-card p-4 space-y-3">
-                <h3 className="text-sm font-semibold text-ink-100">Sample Image Preview Grid</h3>
+                <h3 className="text-sm font-semibold text-ink-100">Dataset I — Sample Image Preview Grid</h3>
                 <div className="bg-surface-950 p-2 rounded-lg border border-olive-subtle overflow-hidden">
                   <img
                     src={getDatasetChartUrl('sample_images.png')}
                     alt="Sample Image Grid"
+                    className="w-full h-auto rounded"
+                    onError={(e) => {
+                      e.target.style.display = 'none'
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="glass-card p-4 space-y-3">
+                <h3 className="text-sm font-semibold text-ink-100">Dataset II — 19-Class Distribution</h3>
+                <div className="bg-surface-950 p-2 rounded-lg border border-olive-subtle overflow-hidden">
+                  <img
+                    src={getDatasetChartUrl('phase3_class_distribution.png')}
+                    alt="Dataset II 19-Class Distribution"
+                    className="w-full h-auto rounded"
+                    onError={(e) => {
+                      e.target.style.display = 'none'
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="glass-card p-4 space-y-3">
+                <h3 className="text-sm font-semibold text-ink-100">Dataset III — ATR-FTIR Split Distribution</h3>
+                <div className="bg-surface-950 p-2 rounded-lg border border-olive-subtle overflow-hidden">
+                  <img
+                    src={getFtirChartUrl('phase6_ftir_split_distribution.png')}
+                    alt="Dataset III FTIR Split Distribution"
                     className="w-full h-auto rounded"
                     onError={(e) => {
                       e.target.style.display = 'none'
